@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome Admin - SMART PROPERTY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Mapbox -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      margin: 0;
+      background: url("adm.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    /* overlay to make content readable */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.7);
+      z-index: -1;
+    }
+
+    header {
+      background: linear-gradient(270deg,#0d47a1,#1976d2,#42a5f5);
+      background-size: 600% 600%;
+      animation: gradientShift 10s ease infinite;
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Logout button */
+    .logout-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .logout-btn:hover {
+      background: #c62828;
+      transform: scale(1.05);
+    }
+
+    /* Animated gradient */
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Slick header animation */
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1.5px;
+      font-family: "Times New Roman", serif; /* changed */
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideIn 1.5s ease forwards;
+      text-shadow: 0 0 8px rgba(255,255,255,0.4);
+    }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+      60% { opacity: 1; transform: translateY(-5px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .container { padding: 20px; max-width: 1200px; margin: auto; }
+    h2 { margin: 25px 0 15px; color: #0d47a1; }
+
+    /* Notifications */
+    #notifications {
+      background: #e3f2fd;
+      border-left: 5px solid #1976d2;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    /* Tenant Cards */
+    .tenant-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      padding: 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .tenant-card:hover { 
+      transform: translateY(-6px) scale(1.01); 
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15); 
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(25px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .tenant-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .tenant-header img {
+      width: 60px; height: 60px; border-radius: 50%; border: 2px solid #1976d2;
+      margin-right: 15px; object-fit: cover;
+    }
+    .tenant-info { flex: 1; min-width: 200px; }
+    .tenant-info h3 { margin: 0 0 5px; font-size: 18px; color: #1976d2; }
+    .tenant-info p { margin: 2px 0; font-size: 14px; color: #555; }
+
+    /* Buttons */
+    .expand-btn, .download-btn {
+      background: #1976d2; color: white; border: none; padding: 8px 14px;
+      border-radius: 6px; cursor: pointer; font-size: 13px; margin: 5px 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .expand-btn:hover, .download-btn:hover { background: #0d47a1; transform: scale(1.05); }
+
+    /* Payment history */
+    .details { display: none; margin-top: 12px; }
+    .payment-history { margin-top: 8px; font-size: 13px; border-top: 1px solid #eee; padding-top: 8px; }
+    .payment-history li { margin: 3px 0; }
+
+    /* Reminder styling */
+    .reminder { color: #d32f2f; font-weight: bold; }
+
+    /* Map */
+    #map {
+      height: 420px;
+      margin-top: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .tenant-header { flex-direction: column; align-items: flex-start; }
+      .tenant-header img { margin-bottom: 10px; }
+      #map { height: 300px; }
+    }
+    /* Prevent blinking cursor everywhere */
+body, div, p, h1, h2, h3, h4, h5, h6, span {
+  caret-color: transparent;  /* hide text cursor */
+  user-select: none;         /* disable accidental text selection */
+}
+
+/* Keep inputs and textareas working normally */
+input, textarea {
+  caret-color: auto;
+  user-select: text;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome Admin - SMART PROPERTY</h1>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>📢 Notifications</h2>
+  <div id="notifications">Loading notifications...</div>
+
+  <h2>👥 Tenant Overview</h2>
+  <div id="tenantList"></div>
+
+  <h2>📍 Tenant Locations</h2>
+  <div id="map"></div>
+</div>
+
+<script>
+  mapboxgl.accessToken = "pk.eyJ1Ijoic21hcnRwcm9wZXJ0eSIsImEiOiJjbWVvbGNxbGUxZnB1MmpwejQxZmh6b3JoIn0.xo2X15Six7qvsMIWY8rPdQ";
+
+  async function loadAdminData() {
+    try {
+      const resData = await fetch("/data.json");
+      const allData = await resData.json();
+      const tenants = allData.tenants || {};
+      const notes = allData.notifications || [];
+
+      renderNotifications(notes);
+      renderTenants(tenants);
+      renderMap(tenants);
+    } catch (err) {
+      document.getElementById("notifications").textContent = "Error loading data: " + err.message;
+    }
+  }
+
+  function renderNotifications(notes) {
+    const box = document.getElementById("notifications");
+    if (!notes.length) {
+      box.textContent = "No new notifications.";
+      return;
+    }
+    box.innerHTML = "<ul>" + notes.map(n =>
+      `<li><b>${n.date}</b> – ${n.message}</li>`
+    ).join("") + "</ul>";
+  }
+
+  function renderTenants(tenants) {
+    const tenantList = document.getElementById("tenantList");
+    tenantList.innerHTML = "";
+
+    for (const key in tenants) {
+      const t = tenants[key];
+      const rentEnd = new Date(t.rentEnd || t.leaseEnd);
+      const today = new Date();
+      const reminder = (rentEnd - today) / (1000 * 60 * 60 * 24) <= 90;
+
+      const card = document.createElement("div");
+      card.className = "tenant-card";
+      card.innerHTML = `
+        <div class="tenant-header">
+          <img src="${t.profilepic}" alt="${t.name}">
+          <div class="tenant-info">
+            <h3>${t.name} (${t.apartment || "N/A"})</h3>
+            <p>📧 ${t.contact}</p>
+            <p>💰 Rent Due: <b>$${t.rentDue}</b></p>
+            <p>⚠️ Late Fee: <b>$${t.lateFee}</b></p>
+            <p class="${reminder ? "reminder" : ""}">📅 Lease End: ${t.rentEnd || t.leaseEnd}</p>
+            <p>⏳ Last Login: ${t.lastLogin}</p>
+          </div>
+          <div>
+            <button class="expand-btn">View History</button>
+            <button class="download-btn" onclick="downloadFiles('${key}')">📂 Files</button>
+          </div>
+        </div>
+        <div class="details">
+          <h4>Payment History</h4>
+          <ul class="payment-history">
+            ${t.paymentHistory && t.paymentHistory.length > 0 ? t.paymentHistory.map(p =>
+              `<li>${p.date} – ${p.method} – $${p.amount} (Late Fee: ${p.appliedTo.lateFee}, Rent: ${p.appliedTo.rent})</li>`
+            ).join("") : "<li>No payments yet</li>"}
+          </ul>
+        </div>
+      `;
+      tenantList.appendChild(card);
+
+      card.querySelector(".expand-btn").addEventListener("click", () => {
+        const details = card.querySelector(".details");
+        details.style.display = details.style.display === "block" ? "none" : "block";
+      });
+    }
+  }
+
+  function renderMap(tenants) {
+    const map = new mapboxgl.Map({
+      container: "map",
+      style: "mapbox://styles/mapbox/light-v11",
+      center: [-118.2437, 34.0522],
+      zoom: 12
+    });
+
+    for (const key in tenants) {
+      const t = tenants[key];
+      if (!t.location) continue;
+      new mapboxgl.Marker({ color: "#1976d2" })
+        .setLngLat(t.location)
+        .setPopup(new mapboxgl.Popup().setHTML(`<b>${t.name}</b><br>${t.apartment || ""}<br>Rent Due: $${t.rentDue}`))
+        .addTo(map);
+    }
+  }
+
+  async function downloadFiles(tenant) {
+    try {
+      const res = await fetch(`/api/tenant/${tenant}/files`);
+      if (!res.ok) throw new Error("No files found");
+      const data = await res.json();
+      if (!data.files.length) {
+        alert("No files available for this tenant.");
+        return;
+      }
+      data.files.forEach(file => {
+        const a = document.createElement("a");
+        a.href = file.url;
+        a.download = file.name;
+        a.click();
+      });
+    } catch (err) {
+      alert("Error: " + err.message);
+    }
+  }
+
+  function logout() {
+    alert("Logging out...");
+    window.location.href = "/login.html"; // redirect to login page
+  }
+
+  loadAdminData();
+</script>
+
+</body>
+</html>

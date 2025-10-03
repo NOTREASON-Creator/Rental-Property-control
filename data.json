@@ -1,0 +1,127 @@
+{
+  "admins": {
+    "admin": {
+      "username": "admin",
+      "password": "adminpass",
+      "lastLogin": "2025-09-19T10:06:13.597Z"
+    }
+  },
+  "tenants": {
+    "alex": {
+      "apartment": "C-303",
+      "contact": "alex@gmail.com",
+      "lastLogin": "2025-09-16T17:22:11.404Z",
+      "lateFee": 65,
+      "name": "Alex",
+      "password": "alex123",
+      "paymentHistory": [
+        {
+          "id": "1755279174",
+          "date": "2025-08-15 19:32:54",
+          "amount": 10,
+          "method": "cash",
+          "appliedTo": {
+            "rent": 0,
+            "lateFee": 10,
+            "credit": 0
+          }
+        }
+      ],
+      "profilepic": "easy.png",
+      "rentDue": 1100,
+      "leaseEnd": "2025-10-31",
+      "location": [
+        -118.2437,
+        34.0522
+      ]
+    },
+    "emma": {
+      "apartment": "B-202",
+      "contact": "emma@gmail.com",
+      "lastLogin": "2025-08-15 09:37:44",
+      "lateFee": 50,
+      "name": "Emma",
+      "password": "emma123",
+      "paymentHistory": [],
+      "profilepic": "easy.png",
+      "rentDue": 950,
+      "leaseEnd": "2025-11-30",
+      "location": [
+        -118.2537,
+        34.0622
+      ]
+    },
+    "john": {
+      "apartment": "A-101",
+      "contact": "john@gmail.com",
+      "lastLogin": "2025-09-19T09:47:05.056Z",
+      "lateFee": 88,
+      "name": "John",
+      "password": "john123",
+      "paymentHistory": [
+        {
+          "id": "1755244010",
+          "date": "2025-08-15 09:46:50",
+          "amount": 12,
+          "method": "cash",
+          "appliedTo": {
+            "rent": 0,
+            "lateFee": 12,
+            "credit": 0
+          }
+        }
+      ],
+      "profilepic": "easy.png",
+      "rentDue": 1200,
+      "leaseEnd": "2025-12-31",
+      "location": [
+        -118.2637,
+        34.0422
+      ]
+    },
+    "mary": {
+      "apartment": "D-404",
+      "contact": "mary@gmail.com",
+      "lastLogin": "2025-08-15 09:38:21",
+      "lateFee": 80,
+      "name": "Mary",
+      "password": "mary123",
+      "paymentHistory": [],
+      "profilepic": "easy.png",
+      "rentDue": 1000,
+      "leaseEnd": "2025-09-30",
+      "location": [
+        -118.2737,
+        34.0525
+      ]
+    },
+    "QWERTY": {
+      "apartment": "E-505",
+      "contact": "qwerty@gmail.com",
+      "lastLogin": "2025-09-16T16:57:49.760Z",
+      "lateFee": 0,
+      "name": "QWERTY",
+      "password": "Ytrewq2$",
+      "paymentHistory": [],
+      "profilepic": "default.png",
+      "rentDue": 500,
+      "leaseEnd": "2026-08-21",
+      "location": [
+        -118.2837,
+        34.0625
+      ]
+    }
+  },
+  "notifications": [
+    {
+      "type": "system",
+      "date": "2025-09-16 18:45:00",
+      "message": "Alex has an overdue rent payment."
+    },
+    {
+      "type": "system",
+      "date": "2025-09-16 19:10:00",
+      "message": "Mary's lease will expire in 14 days."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "houses": [
+    {
+      "id": "house1",
+      "title": "Smart Modern Apartment",
+      "location": "Legon Hills, Accra",
+      "price": 1200.11,
+      "image": "house1.jpg",
+      "detailsPage": "details.html?house=Modern%20Apartment"
+    },
+    {
+      "id": "house2",
+      "title": "2 bed room Cozy Duplex",
+      "location": "Trassaco, GA",
+      "price": 1176.72,
+      "image": "house2.jpg",
+      "detailsPage": "details.html?house=Cozy%20Duplex"
+    },
+    {
+      "id": "house3",
+      "title": "3 Bedroom Flat",
+      "location": "East Legon, Accra",
+      "price": 1210.15,
+      "image": "house3.jpg",
+      "detailsPage": "details.html?house=3-Bedroom%20Flat"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Property Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Mapbox -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: #111;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .property-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    .details {
+      padding: 20px;
+    }
+    .details h1 {
+      margin-top: 0;
+    }
+    .details p {
+      margin: 6px 0;
+      font-size: 15px;
+      color: #444;
+    }
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #0070eb;
+    }
+    .section {
+      margin-top: 20px;
+    }
+    .section h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    ul li {
+      margin: 4px 0;
+    }
+    #map {
+      width: 100%;
+      height: 300px;
+      margin-top: 15px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 18px;
+      background: #0070eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #005bb5;
+    }
+    .back-btn {
+      display: inline-block;
+      margin: 15px 0;
+      color: #0070eb;
+      text-decoration: none;
+    }
+    /* Prevent blinking cursor everywhere */
+body, div, p, h1, h2, h3, h4, h5, h6, span {
+  caret-color: transparent;  /* hide text cursor */
+  user-select: none;         /* disable accidental text selection */
+}
+
+/* Keep inputs and textareas working normally */
+input, textarea {
+  caret-color: auto;
+  user-select: text;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Property Details</h1>
+</header>
+
+<div class="container">
+  <img id="propertyImg" class="property-img" src="" alt="Property Image">
+  <div class="details">
+    <h1 id="propertyTitle"></h1>
+    <p id="propertyAddress"></p>
+    <p id="propertySpecs"></p>
+    <p class="price" id="propertyPrice"></p>
+
+    <!-- Amenities -->
+    <div class="section">
+      <h2>Amenities</h2>
+      <ul>
+        <li>Air Conditioning</li>
+        <li>Washer & Dryer</li>
+        <li>Parking</li>
+        <li>High-Speed Internet Access</li>
+      </ul>
+    </div>
+
+    <!-- Highlights -->
+    <div class="section">
+      <h2>Highlights</h2>
+      <p>Close To Transit, centrally located, pet-friendly apartments with modern finishes.</p>
+    </div>
+
+    <!-- Fees & Policies -->
+    <div class="section">
+      <h2>Fees & Policies</h2>
+      <p>The fees below are based on community-supplied data and may exclude additional fees and utilities.</p>
+      <ul>
+        <li>Required Fees: Security Deposit + Admin Fee</li>
+        <li>Pets: Allowed</li>
+        <li>Parking: Available</li>
+      </ul>
+    </div>
+
+    <!-- About -->
+    <div class="section">
+      <h2>About</h2>
+      <p>Sunny Downtown Apartment, 2 Bedrooms · 1 Bathroom · 800 sq ft. Perfect for families or working professionals.</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="section">
+      <h2>Contact This Property</h2>
+      <p>📞 (424) 340-5574</p>
+      <p>Language: English, Bahasa</p>
+      <p>Open by appointment: Monday – Sunday</p>
+    </div>
+
+    <!-- Application -->
+    <div class="section">
+      <a href="application.html?id=" id="applyBtn" class="btn">Submit Application</a>
+    </div>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <a href="mapview.html" class="back-btn">← Back to Map</a>
+  </div>
+</div>
+
+<script>
+  mapboxgl.accessToken = 'pk.eyJ1Ijoic21hcnRwcm9wZXJ0eSIsImEiOiJjbWVvbGNxbGUxZnB1MmpwejQxZmh6b3JoIn0.xo2X15Six7qvsMIWY8rPdQ'; 
+
+  const properties = [
+    { id:1, title: "Luxury Apartment in East Legon", coords: [-0.1732, 5.6506], img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=60", beds:3, baths:2, sqft:1200, price:5500, address:"East Legon, Accra", city:"Accra" },
+    { id:2, title: "Cozy House near Kumasi Mall", coords: [-1.6230, 6.6906], img:"https://images.unsplash.com/photo-1557777035-5d7d2fa3c3f3?auto=format&fit=crop&w=800&q=60", beds:4, baths:3, sqft:2000, price:4000, address:"Kumasi, Ashanti Region", city:"Kumasi" },
+    { id:3, title: "Beachfront Villa in Takoradi", coords: [-1.7500, 4.8980], img:"https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=60", beds:5, baths:4, sqft:3000, price:8000, address:"Beach Road, Takoradi", city:"Takoradi" },
+    { id:4, title: "Affordable Room in Madina", coords: [-0.1656, 5.6820], img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60", beds:1, baths:1, sqft:500, price:1200, address:"Madina, Accra", city:"Madina" }
+  ];
+
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get("id"));
+  const property = properties.find(p => p.id === id);
+
+  if (property) {
+    document.getElementById("propertyImg").src = property.img;
+    document.getElementById("propertyTitle").textContent = property.title;
+    document.getElementById("propertyAddress").textContent = property.address;
+    document.getElementById("propertySpecs").textContent = `${property.beds} Bed · ${property.baths} Bath · ${property.sqft} sq ft`;
+    document.getElementById("propertyPrice").textContent = `GHS ${property.price} / month`;
+
+    // Update application link
+    document.getElementById("applyBtn").href = `application.html?id=${property.id}`;
+
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/streets-v11',
+      center: property.coords,
+      zoom: 13
+    });
+    new mapboxgl.Marker().setLngLat(property.coords).addTo(map);
+  } else {
+    document.querySelector(".container").innerHTML = "<p style='padding:20px;'>Property not found.</p>";
+  }
+</script>
+
+</body>
+</html>

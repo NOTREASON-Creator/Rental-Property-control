@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "iosfwd": "cpp",
+        "xstring": "cpp"
+    },
+    "cmake.sourceDirectory": "C:/Users/Dell/Desktop/RemitlyClone/json-develop/tests/cmake_import"
+}

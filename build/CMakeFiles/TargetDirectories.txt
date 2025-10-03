@@ -1,0 +1,2 @@
+C:/Users/Dell/Desktop/RemitlyClone/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/Dell/Desktop/RemitlyClone/build/CMakeFiles/ZERO_CHECK.dir

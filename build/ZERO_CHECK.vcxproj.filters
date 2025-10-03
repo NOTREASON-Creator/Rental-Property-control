@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Dell\Desktop\RemitlyClone\build\CMakeFiles\50744d106b66d4aa4a212672aecc6ad2\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{D62CC0CB-E49E-3386-80FB-A83C46BC91B7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

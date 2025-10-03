@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rental Property Control - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("background.jpg") no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: #1c7825;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      color: white;
+      width: 340px;
+      position: relative;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-container label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .login-container button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-container .signup-toggle {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .login-container .signup-toggle a {
+      color: #fff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .error {
+      color: yellow;
+      margin-top: 10px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    #signup-form {
+      display: none;
+      margin-top: 20px;
+      background: #ffffff10;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    /* Homepage Button */
+    .home-btn-topright {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #060712;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 18px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 3px 8px rgba(228, 237, 234, 0.3);
+      transition: background 0.3s ease;
+    }
+
+    .home-btn-topright:hover {
+      background-color: #1a4a03;
+    }
+    /* Prevent blinking cursor everywhere */
+body, div, p, h1, h2, h3, h4, h5, h6, span {
+  caret-color: transparent;  /* hide text cursor */
+  user-select: none;         /* disable accidental text selection */
+}
+
+/* Keep inputs and textareas working normally */
+input, textarea {
+  caret-color: auto;
+  user-select: text;
+}
+
+  </style>
+</head>
+<body>
+  <button class="home-btn-topright" onclick="goHome()">🏠 Visit Homepage</button>
+
+  <div class="login-container">
+    <h2>Welcome to SMART BASED PROPERTY sign in continue</h2>
+    <label for="userRole">Login as:</label>
+    <select id="userRole">
+      <option value="tenant">Tenant</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Enter username" />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter password" />
+
+    <button onclick="login()">Login</button>
+    <div class="error" id="error"></div>
+
+    <div class="signup-toggle">
+      Don't have an account? <a onclick="toggleSignup()">Sign up</a>
+    </div>
+
+    <div id="signup-form">
+      <label for="signupName">Full Name</label>
+      <input type="text" id="signupName" placeholder="Full name" />
+
+      <label for="signupUsername">Username</label>
+      <input type="text" id="signupUsername" placeholder="Choose username" />
+
+      <label for="signupPassword">Password</label>
+      <input type="password" id="signupPassword" placeholder="Choose password" />
+
+      <label for="leaseEnd">Lease End Date</label>
+      <input type="date" id="leaseEnd" />
+
+      <button onclick="signup()">Create Account</button>
+      <div class="error" id="signup-error"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // ✅ Added function so 🏠 Homepage button works
+    function goHome() {
+      window.location.href = "homepage.html"; // make sure this file exists
+    }
+  </script>
+</body>
+</html>
